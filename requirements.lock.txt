@@ -30,7 +30,7 @@ livekit-api==1.2.2
 livekit-blingfire==1.2.0
 livekit-local-inference==0.2.7
 livekit-plugins-cartesia==1.8.8
-livekit-plugins-deepgram==1.8.8
+livekit-plugins-deepgram==1.9.1
 livekit-plugins-openai==1.8.8
 livekit-plugins-silero==1.8.8
 livekit-protocol==1.1.27
