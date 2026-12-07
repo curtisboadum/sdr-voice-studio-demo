@@ -17,7 +17,7 @@
     "node": ">=20.9"
   },
   "dependencies": {
-    "@livekit/components-react": "^2.9.24",
+    "@livekit/components-react": "^2.9.26",
     "@livekit/components-styles": "^1.2.0",
     "livekit-client": "^2.23.0",
     "livekit-server-sdk": "^2.19.1",
