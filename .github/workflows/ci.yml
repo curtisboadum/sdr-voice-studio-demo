@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: cd web && npm ci --no-audit --no-fund
+      - run: cd web && npm run typecheck
+      - run: cd web && npm run build
+      - run: python3 -m unittest discover -s tests -p test_config.py -v
+      - run: python3 -m unittest discover -s tests -p test_local_endpoint.py -v
+      - run: python3 _tools/links.py
+      - run: python3 _tools/index.py
+
+  security:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cd web && npm ci --no-audit --no-fund
+      - run: cd web && npm audit --omit=dev --audit-level=high

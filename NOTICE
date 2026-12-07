@@ -1,0 +1,15 @@
+# Notices
+
+## Code
+
+The original code in this repository is licensed under the MIT License. See `LICENSE`.
+
+## Third-party dependencies
+
+The Python and Node dependencies retain their own licenses. The resolved versions are in `requirements.lock.txt` and `web/package-lock.json`. They include LiveKit, Deepgram, Cartesia, Next.js, React, and TypeScript. This repository does not relicense them.
+
+## Media
+
+This repository does not contain a recording of a real customer call. If a demo recording is added, it is a synthetic-prospect screen capture of this browser studio. The synthetic prospect voice and the agent voice are generated through the configured text-to-speech provider; the provider's terms apply to that output. No real caller's voice or personal data is included.
+
+The FlowAudit / Agile Tech Solutions phone-agent recording is not part of this repository and is not licensed here. It is a different product and has separate consent requirements.
