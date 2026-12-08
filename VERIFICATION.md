@@ -140,6 +140,26 @@ Run in the hardening worktree on 2026-12-07:
   intake, scheduling and handover changes under “These are some of the things
   you can build with this foundation.”
 
+## Repository rename (2026-12-08)
+
+- Renamed `curtisboadum/sdr-voice-studio-demo` to
+  `curtisboadum/sdr-voice-studio-template`. The old repository URL returns
+  HTTP 301 to the new one; the old Pages URL still returned the same 200 page
+  at check time.
+- Updated the CI badge, Pages link and five contract/licence links in
+  `README.md`, `docs/index.html` and this file. The deployed page carries five
+  references to the new slug and none to the old one.
+- `make verify` after the edit: config tests pass, TypeScript pass, production
+  build pass, 9 endpoint tests pass (1 skipped by design), 18 local links, 49
+  tracked files indexed.
+- CI run 48133213477 and Pages run 48133213688 succeeded on `2d5c609`.
+- New page: <https://curtisboadum.github.io/sdr-voice-studio-template/> — HTTP
+  200, 14,557 bytes. Studio and Agile media, captions and posters return 206 to
+  range requests. The CI badge returns 200.
+- Visual check: headless Chrome at a 1440px desktop viewport and a true 390px
+  mobile viewport (CDP device emulation). At 390px the document scroll width is
+  390 with no overflowing element; both cards stack and the header wraps.
+
 ## Known limits
 
 - CI does not call Deepgram, LiveKit Inference, or Cartesia. It validates the
