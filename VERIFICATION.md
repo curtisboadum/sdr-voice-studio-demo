@@ -160,6 +160,24 @@ Run in the hardening worktree on 2026-12-07:
   mobile viewport (CDP device emulation). At 390px the document scroll width is
   390 with no overflowing element; both cards stack and the header wraps.
 
+## ICM restructure (2026-12-08)
+
+- Converted the repo to an ICM system map: `AGENTS.md` is a 50-line router;
+  root `CONTEXT.md` is the workspace contract; every working folder now has a
+  `CONTEXT.md` with Inputs, Process, Outputs and Check.
+- Added `map/AGENTS.md` as the map catalog and `_templates/folder-CONTEXT.md`
+  as the blank starter. No numbered stage folders were created: the repo has no
+  sequential stages, and the method says not to scaffold stages that do not
+  exist. The deviation is stated in root `CONTEXT.md`.
+- `_tools/links.py` now discovers every Markdown file instead of a hardcoded
+  list; it checked 44 links. `_tools/index.py` checked 59 tracked files.
+- `make verify` after the restructure: config tests pass, TypeScript pass,
+  production build pass, 9 endpoint tests pass (1 skipped by design), 44 links,
+  59 tracked files indexed.
+- CI run 48135166562 and Pages run 48135166563 succeeded on `ab17e6c`.
+- `docs/` did not change in this commit; the live page still returned 200 with
+  two demo cards and both video players.
+
 ## Known limits
 
 - CI does not call Deepgram, LiveKit Inference, or Cartesia. It validates the
