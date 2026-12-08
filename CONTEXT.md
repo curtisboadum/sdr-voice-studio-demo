@@ -50,6 +50,7 @@ LiveKit room and the browser session.
 | `CONTEXT.md` | This file. |
 | `LICENSE` | MIT for the original code. |
 | `NOTICE` | Third-party and media notices. |
+| `PROVENANCE.md` | Owner statement: the template used for Agile Tech Solutions and Street Smart Home Services. |
 | `README.md` | Human overview and 90-second verification path. |
 | `SECURITY.md` | Threat model and residual risks. |
 | `agent.py` | LiveKit worker: STT, LLM, TTS, VAD, interruption. |
@@ -69,6 +70,11 @@ LiveKit room and the browser session.
 | `_tools/index.py` | Checks every tracked file is indexed here. |
 | `docs/index.html` | Static project/evidence page for GitHub Pages. |
 | `docs/.nojekyll` | Disables Jekyll on Pages. |
+| `docs/media/studio-demo.mp4` | 60-second actual-studio demo; synthetic prospect. |
+| `docs/media/studio-demo-poster.jpg` | Poster for the demo. |
+| `docs/media/studio-demo.vtt` | Captions for the demo. |
+| `docs/media/studio-demo-transcript.txt` | Speaker-labelled transcript and method. |
+| `docs/media/SHA256SUMS` | Hashes for the demo assets. |
 | `.github/workflows/ci.yml` | Clean-runner verification and secret scan. |
 | `.github/workflows/pages.yml` | Deploys `docs/` to GitHub Pages. |
 | `.github/dependabot.yml` | Weekly npm and pip update checks. |

@@ -15,6 +15,7 @@ MARKDOWN = [
     ROOT / "CONTEXT.md",
     ROOT / "SECURITY.md",
     ROOT / "NOTICE",
+    ROOT / "PROVENANCE.md",
     ROOT / "VERIFICATION.md",
     ROOT / "contracts" / "token.md",
     ROOT / "contracts" / "session.md",
