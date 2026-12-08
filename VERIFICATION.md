@@ -56,28 +56,34 @@ Run in the hardening worktree on 2026-12-07:
 
 ## Final evidence (2026-12-08)
 
-- Main: `b0d76b0ab5b17e9c96cb92358c275281c4c98641`.
-- CI: run `48055487640` — success.
-- Pages: run `48055487546` — success.
+- Main: `b0d76665773271e89fc9a312e89129603d35e149`.
+- CI: run `48120202751` — success.
+- Pages: run `48120711126` — success.
 - Live page: <https://curtisboadum.github.io/sdr-voice-studio-demo/> — HTTP 200,
-  `text/html`, title “The template for building phone agents — evidence”.
-- Live video: HTTP 200, `video/mp4`, 1,537,959 bytes, SHA-256
-  `540237fa47b58b852c873c8ebedda45dbc2a5ea6c094ac985fa23e0036ff8ca6`.
-  Range `0-1023`: HTTP 206, `content-range: bytes 0-1023/1537959`.
-- Live VTT: HTTP 200, 1,294 bytes, 14 cues. Poster: HTTP 200, 52,381 bytes.
-- Player (Playwright + Chrome): duration 60.5, readyState 4, 14 caption cues,
-  play/pause works, and the only media requests are same-origin.
-- Release: <https://github.com/curtisboadum/sdr-voice-studio-demo/releases/tag/template-demo-2026-12-08>
-  — source video, poster, VTT, transcript and `SHA256SUMS`; all hashes verified
-  by downloading the release assets.
+  `text/html`.
+- Live video: HTTP 200, `video/mp4`, 2,917,812 bytes, SHA-256
+  `44f5968d93f2f891b6069b969cd80ba2450385c4c6c5b2f9a056de79b93cbfd1`.
+  Range `0-1023`: HTTP 206, `content-range: bytes 0-1023/2917812`.
+- Live VTT: HTTP 200, 2,576 bytes, 29 cues. Poster: HTTP 200, 52,116 bytes.
+  Transcript: HTTP 200, 2,534 bytes.
+- Player (Playwright + Chrome): duration 102.4, readyState 4, 29 caption cues,
+  play advances, and all media requests are same-origin.
+- Release: <https://github.com/curtisboadum/sdr-voice-studio-demo/releases/tag/real-voice-demo-2026-12-08>
+  — source video, poster, VTT, transcript and `SHA256SUMS`; all four hashes
+  verified by downloading the release assets. The old
+  `template-demo-2026-12-08` release and tag were deleted.
+- The first Pages attempt failed on an artifact-metadata race (`Found 0
+  artifact(s)`); a retry then found two `github-pages` artifacts, so the failed
+  run was deleted and a fresh `workflow_dispatch` run succeeded.
 - Pages publishes `docs/` only. Repository-root files such as `LICENSE` and
   `SECURITY.md` are linked to GitHub from the page.
 - The current tree positions the repository as the template behind FlowAudit's
   phone agents. Client deployment names were removed from the current README,
   PROVENANCE, NOTICE, CONTEXT and evidence page. Older commits retain earlier
   wording; no history was rewritten.
-- This VERIFICATION edit is a docs-only child of `b0d76b0`; the code/media tree
-  covered by the evidence is `b0d76b0`.
+- This VERIFICATION edit is a docs-only child of `b0d7666`; the code/media tree
+  covered by the evidence is `b0d7666`. The new media replaced the synthetic
+  Champion-voice take in `docs/media/`; no history was rewritten.
 
 ## Demo capture (2026-12-08)
 
