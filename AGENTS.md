@@ -1,11 +1,13 @@
-# SDR Voice Studio — agent context
+# Phone agent template — agent context
 
-Local-only browser test bench for a LiveKit sales-discovery agent. Two processes:
+The template for building phone agents. The local studio pairs a Next.js browser
+UI with a Python LiveKit worker. Two processes:
 
 - **Studio:** Next.js in `web/` — page, token endpoint, LiveKit room.
 - **Worker:** `agent.py` — Deepgram Nova-3 → LiveKit Inference GPT-4o-mini → Cartesia Sonic-3.
 
-It is **not** a phone line, calendar, CRM, or booking product.
+The template supplies the token boundary, voice pipeline and provider wiring.
+Deployments add telephony, calendar and CRM integration.
 
 ## Start here
 
