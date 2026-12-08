@@ -33,15 +33,28 @@ If you only read one thing, read the token contract and [`SECURITY.md`](SECURITY
 - A prompt boundary that never claims a booking, a record update, or a send when
   no calendar or CRM tool is connected (`prompt.md`).
 
-## Demo
+## Demos
 
 The [live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/)
-includes a 102-second recording of the actual browser studio. The prospect is
-the repository owner speaking into a real microphone; the agent is the real
-Cartesia Sonic-3 voice from the LiveKit room. It shows the greeting, discovery,
-the prospect talking over the agent's cut-off question at 0:29, the agent
-refusing to book a meeting, and the agent declining CRM access, inbound and
-outbound calls, and candidate qualification. No customer call is used.
+carries two recordings of the same foundation.
+
+**1. Live voice studio (1:42).** The actual browser studio. The prospect is the
+repository owner speaking into a real microphone; the agent is the real Cartesia
+Sonic-3 voice from the LiveKit room. It shows the greeting, discovery, the
+prospect talking over the agent's cut-off question at 0:29, the agent refusing
+to book a meeting, and the agent declining CRM access, inbound and outbound
+calls, and candidate qualification. No customer call is used.
+
+**2. Agile Tech Solutions (3:29).** A deployment of the same foundation for a
+web-design and hosting business. Ava collects the contact details, captures the
+brief, offers Tuesday callback slots and fills a live team handover record.
+Personal details are obscured visually and muted in the audio; call timing is
+retained. The intake is marked partial; a completed booking, ticket and team
+delivery are not shown.
+
+These are some of the things you can build with this foundation. The pipeline
+stays the same; the persona, intake fields, calendar logic and handover record
+change with the job.
 
 ## Built from this template
 

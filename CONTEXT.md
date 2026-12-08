@@ -74,7 +74,11 @@ LiveKit room and the browser session.
 | `docs/media/studio-demo-poster.jpg` | Poster for the demo. |
 | `docs/media/studio-demo.vtt` | Captions for the demo. |
 | `docs/media/studio-demo-transcript.txt` | Speaker-labelled transcript and method. |
-| `docs/media/SHA256SUMS` | Hashes for the demo assets. |
+| `docs/media/agile-tech-demo.mp4` | 3:29 privacy-edited Agile Tech Solutions deployment demo. |
+| `docs/media/agile-tech-poster.jpg` | Poster for the Agile Tech demo. |
+| `docs/media/agile-tech.vtt` | Captions for the Agile Tech demo. |
+| `docs/media/agile-tech-transcript.txt` | Transcript and privacy-edit notes for the Agile Tech demo. |
+| `docs/media/SHA256SUMS` | Hashes for both sets of demo assets. |
 | `.github/workflows/ci.yml` | Clean-runner verification and secret scan. |
 | `.github/workflows/pages.yml` | Deploys `docs/` to GitHub Pages. |
 | `.github/dependabot.yml` | Weekly npm and pip update checks. |

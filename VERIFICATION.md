@@ -85,7 +85,7 @@ Run in the hardening worktree on 2026-12-07:
   covered by the evidence is `b0d7666`. The new media replaced the synthetic
   Champion-voice take in `docs/media/`; no history was rewritten.
 
-## Demo capture (2026-12-08)
+## Studio demo capture (2026-12-08)
 
 - Actual browser studio at `127.0.0.1:3210`; worker `agent.py dev` from the
   repository's `.venv` (Python 3.13); Next.js 16.5.1.
@@ -110,6 +110,29 @@ Run in the hardening worktree on 2026-12-07:
   `SHA256SUMS` are in `docs/media/`.
 - No customer call is used. The prospect is the repository owner, who consented
   to publication; the agent's words are its own.
+
+## Agile Tech demo (2026-12-08)
+
+- Source: the supplied final edit at
+  `~/Documents/Codex/flowaudit-rebuild/site/public/media/demos/agile-tech.mp4` —
+  1920×1080, 209.856 s, 13,697,687 bytes, SHA-256
+  `4b1c847cb5cdaf44546d9146c3b9e041e9077738daa51b89865cf20a1a4a763f`.
+- Re-encoded for Pages with the video stream copied and the audio converted to
+  AAC 48 kHz stereo: 12,252,511 bytes, SHA-256
+  `65ffc2ede5c308a4e78ea3e88697efc04a7f81344e85174ce40dd0df36342109`.
+- Privacy edits retained: 17 caption spans are marked “[Privacy redaction]”;
+  the caller name, phone number, email address and business name are covered by
+  opaque boxes in the UI, and their audio spans are silent. Deepgram Nova-3 on
+  the published audio returns no name, number or email. Timing is unchanged.
+- Captions: 85 cues, positive durations, zero overlaps. Poster and transcript
+  are in `docs/media/`.
+- The recording shows a website enquiry for Agile Tech Solutions: contact
+  capture, budget, timeline, features and page count, a callback-slot offer and
+  the team handover record. The intake is marked partial; booking confirmation,
+  ticket creation and team delivery are not shown. The page states this.
+- The evidence page presents it as demo 02 and explains the prompt/persona,
+  intake, scheduling and handover changes under “These are some of the things
+  you can build with this foundation.”
 
 ## Known limits
 
