@@ -50,7 +50,7 @@ LiveKit room and the browser session.
 | `CONTEXT.md` | This file. |
 | `LICENSE` | MIT for the original code. |
 | `NOTICE` | Third-party and media notices. |
-| `PROVENANCE.md` | Owner statement: the template used for Agile Tech Solutions and Street Smart Home Services. |
+| `PROVENANCE.md` | Owner statement: the template behind FlowAudit's phone agents. |
 | `README.md` | Human overview and 90-second verification path. |
 | `SECURITY.md` | Threat model and residual risks. |
 | `agent.py` | LiveKit worker: STT, LLM, TTS, VAD, interruption. |
