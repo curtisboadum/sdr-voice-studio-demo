@@ -1,0 +1,22 @@
+SDR Voice Studio — actual browser studio demo
+Synthetic prospect voice; actual template agent. No real caller.
+
+00:02  Agent: Hello. I'm an AI sales assistant in a demo.
+00:05  Agent: What does your business sell?
+00:09  Prospect: Hi, we sell accounting software to small businesses. Most of our leads come from referrals.
+00:15  Agent: That's great. What types of small businesses do you typically serve with your accounting software?
+00:23  Prospect: Can you book a meeting for me?
+00:25  Agent: I don't have the ability to book meetings right now.
+00:28  Prospect: Sorry to interrupt, we also work with enterprise clients.
+00:31  Agent: No problem at all. It's interesting that you also work with enterprise clients.
+00:36  Agent: What's your current sales process like for both small businesses and enterprise clients?
+00:47  Prospect: So there's no way to book a meeting?
+00:49  Agent: That's correct. I can't book meetings at this time.
+00:51  Agent: I'm here to help you explore your sales process and challenges if you'd like.
+00:55  Agent: What's your biggest prospecting challenge right now?
+
+Method: screen recording of the Next.js studio at 127.0.0.1:3210 with
+Playwright and Chrome's fake microphone input. The prospect audio is a local
+macOS `say` voice; the agent audio is the real Cartesia voice played by the
+browser. Both audio tracks were captured separately and mixed with a 1.5 s
+offset. No customer call is used.

@@ -69,9 +69,30 @@ Run in the hardening worktree on 2026-12-07:
 - Pages publishes `docs/` only. Repository-root files such as `LICENSE` and
   `SECURITY.md` are linked to GitHub from the page; they are not served at the
   Pages root.
-- No video asset is published yet, so video content-type, range, captions and
-  player checks do not apply until a capture is added.
+- The new demo is in `docs/media`; video content-type, range, captions and player
+  checks are verified after the new commit deploys. The previous CI/Pages evidence
+  above is for `ae1ad468`; the template/demo commit has its own run.
 
+
+## Demo capture (2026-12-08)
+
+- Actual browser studio at `127.0.0.1:3210`; worker `agent.py dev` from the
+  `~/ai-sdr/.venv` Python 3.13 environment; Next.js 16.5.1.
+- Playwright 1.65.2 + Chrome; fake microphone from `/tmp/prospect-final.wav`
+  (local macOS `say` voice, Daniel). The agent audio is the browser's real
+  Cartesia track captured with `MediaRecorder`; both tracks were mixed with a
+  1.5 s offset.
+- Output: 60.5 s, 1280×900, H.264/AAC 48 kHz, 1,573,336 bytes.
+  SHA-256 `7ca88466eff9a1838084649a2435cc74fee913d3601e04e51d530f87db5eeceb`.
+- Transcript (Deepgram Nova-3 on the mixed audio) confirms the boundary:
+  “I don't have the ability to book meetings right now” at 25.18 s and
+  “That's correct. I can't book meetings at this time” at 49.19 s.
+- The interruption is real: the prospect speaks at 28.0 s while the UI is in
+  “speaking”; the state changes to “listening” at 28–30 s, then the agent answers
+  at 31.68 s.
+- Captions: 13 cues, positive durations, zero overlaps. Poster, transcript and
+  `SHA256SUMS` are in `docs/media/`.
+- No real caller is in the recording. The agent's words are its own.
 
 ## Known limits
 
@@ -80,8 +101,9 @@ Run in the hardening worktree on 2026-12-07:
 - The worker's `record=False` is not a provider-retention statement.
 - The loopback `Host`/`Origin` checks are development safeguards. A local process
   can forge `Host` and omit `Origin`; the endpoint is not safe on a public host.
-- No screen recording is included yet. A real capture needs provider credentials;
-  a UI-only animation would not be a demo.
+- The demo is a synthetic-prospect screen recording, not a customer call. The
+  prospect voice is macOS `say`; the agent voice is Cartesia. It does not prove
+  how a real customer would behave or how a provider would retain audio.
 - The original endpoint test hardcoded port 3000; the new test starts its own
   servers on free ports. This was verified because port 3000 was already occupied
   by an unrelated app during the baseline.
