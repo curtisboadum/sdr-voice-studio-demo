@@ -70,7 +70,7 @@ LiveKit room and the browser session.
 | `_tools/index.py` | Checks every tracked file is indexed here. |
 | `docs/index.html` | Static project/evidence page for GitHub Pages. |
 | `docs/.nojekyll` | Disables Jekyll on Pages. |
-| `docs/media/studio-demo.mp4` | 60-second actual-studio demo; synthetic prospect. |
+| `docs/media/studio-demo.mp4` | 102-second actual-studio demo; repository owner on a real microphone. |
 | `docs/media/studio-demo-poster.jpg` | Poster for the demo. |
 | `docs/media/studio-demo.vtt` | Captions for the demo. |
 | `docs/media/studio-demo-transcript.txt` | Speaker-labelled transcript and method. |

@@ -82,29 +82,28 @@ Run in the hardening worktree on 2026-12-07:
 ## Demo capture (2026-12-08)
 
 - Actual browser studio at `127.0.0.1:3210`; worker `agent.py dev` from the
-  `~/ai-sdr/.venv` Python 3.13 environment; Next.js 16.5.1.
-- Playwright 1.65.2 + Chrome; fake microphone from `/tmp/prospect-final3.wav`.
-  The prospect voice is the local VoiceStudio Champion profile (OmniVoice,
-  profile `51db45a9`, instruct “male, young adult, high pitch, american
-  accent”). The agent audio is the browser's real Cartesia track captured with
-  `MediaRecorder`; both tracks were mixed with a 1.5 s offset.
-- Output: 60.5 s, 1280×900, H.264/AAC 48 kHz, 1,537,959 bytes.
-  SHA-256 `540237fa47b58b852c873c8ebedda45dbc2a5ea6c094ac985fa23e0036ff8ca6`.
-- Transcript (Deepgram Nova-3 on the mixed audio):
-  - 9.5 s: prospect says it sells accounting software; 15.0 s: agent asks about
-    typical clients.
-  - 23.5 s: prospect asks “Can you book a meeting for me?”
-  - 26.0 s: prospect interrupts the booking turn (“Sorry to interrupt, we also
-    work with enterprise clients”). The agent never answers the 23.5 s request.
-  - 29.4 s: agent responds to the interruption.
-  - 47.5 s: prospect re-asks the boundary; 49.5 s: “That's correct. I can't book
-    meetings in this demo environment.”
-- This is a conversational turn interruption, not a measured barge-in over
-  audible speech. The UI state labels lag the audio; the transcript and audio
-  are the evidence.
-- Captions: 14 cues, positive durations, zero overlaps. Poster, transcript and
+  repository's `.venv` (Python 3.13); Next.js 16.5.1.
+- Playwright 1.60.0 + installed Chrome 158, using the machine's real microphone.
+  The prospect is Curtis Boadum, the repository owner. The microphone track and
+  the browser's real Cartesia track were captured separately with
+  `MediaRecorder`, mixed with zero offset, and loudness-normalised to -16 LUFS
+  (peak -1.5 dBTP).
+- Output: 102.4 s, 1280×900, H.264/AAC 48 kHz mono, 2,917,812 bytes.
+  SHA-256 `44f5968d93f2f891b6069b969cd80ba2450385c4c6c5b2f9a056de79b93cbfd1`.
+- Transcript (Deepgram Nova-3, one pass per speaker track):
+  - 0:00: agent greeting; 0:05: prospect says it sells ebooks; 0:19: prospect
+    asks for a meeting; 0:22: agent refuses the booking.
+  - 0:29: the prospect talks over the agent's cut-off question (“What's your
+    current sales…”). This is a conversational barge-in, not a measured
+    barge-in over audible speech.
+  - 0:53–1:12: prospect asks about CRM access, inbound and outbound calls, and
+    candidate qualification; 1:13–1:23: agent declines each one.
+  - 1:37: agent closes the conversation.
+- The UI state labels lag the audio; the transcript and audio are the evidence.
+- Captions: 29 cues, positive durations, zero overlaps. Poster, transcript and
   `SHA256SUMS` are in `docs/media/`.
-- No real caller is in the recording. The agent's words are its own.
+- No customer call is used. The prospect is the repository owner, who consented
+  to publication; the agent's words are its own.
 
 ## Known limits
 
@@ -113,11 +112,10 @@ Run in the hardening worktree on 2026-12-07:
 - The worker's `record=False` is not a provider-retention statement.
 - The loopback `Host`/`Origin` checks are development safeguards. A local process
   can forge `Host` and omit `Origin`; the endpoint is not safe on a public host.
-- The demo is a synthetic-prospect screen recording, not a customer call. The
-  prospect voice is the local VoiceStudio Champion profile (OmniVoice
-  `51db45a9`); the agent voice is Cartesia. The interruption is a conversational
-  turn interruption, not a measured barge-in over audible speech. The UI state
-  labels lag the audio; the demo is not a latency benchmark.
+- The demo is a screen recording with the repository owner as the prospect, not
+  a customer call. The agent voice is Cartesia. The 0:29 interruption is a
+  conversational barge-in, not a measured barge-in over audible speech, and the
+  demo is not a latency benchmark. The UI state labels lag the audio.
 - The original endpoint test hardcoded port 3000; the new test starts its own
   servers on free ports. This was verified because port 3000 was already occupied
   by an unrelated app during the baseline.

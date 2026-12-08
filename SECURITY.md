@@ -34,7 +34,7 @@ A local development test bench. It is not a public service and it has no authent
 | Provider cost abuse | No public exposure; provider keys stay server-side | No rate limit; a local caller can create sessions |
 | Prompt injection through speech | The agent has no calendar, CRM, phone, or write tools | The model can still say incorrect things; the prompt is not a security control |
 | Dependency vulnerability | Lockfiles, `npm audit`, Dependabot, CI | Zero-days and transitive packages remain possible |
-| Media/PII leak | No real-call media in this repo; synthetic demo only | A future contributor could add unsafe media; review the media manifest |
+| Media/PII leak | No customer-call media in this repo; the demo uses the repository owner's voice | A future contributor could add unsafe media; review the media manifest |
 
 ## Known dependency finding
 

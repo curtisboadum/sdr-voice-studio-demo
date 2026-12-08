@@ -1,43 +1,89 @@
 WEBVTT
 
-00:00:02.780 --> 00:00:03.500
-Agent: Hello.
+00:00:00.370 --> 00:00:04.450
+Agent: Hello. I'm your AI sales assistant in this demo. What does your business sell?
 
-00:00:03.740 --> 00:00:06.700
-Agent: I'm an AI sales assistant in a demo environment.
+00:00:05.650 --> 00:00:07.650
+Curtis: So we sell ebooks.
 
-00:00:07.180 --> 00:00:08.460
-Agent: What does your business sell?
+00:00:09.890 --> 00:00:11.090
+Curtis: Yeah. We sell ebook.
 
-00:00:09.520 --> 00:00:15.000
-Prospect: Hi, we sell accounting software to small businesses. Most of our leads come from referrals.
+00:00:12.315 --> 00:00:16.235
+Agent: Thanks for confirming. Who do you typically serve with your ebooks?
 
-00:00:15.005 --> 00:00:16.365
-Agent: That sounds interesting.
+00:00:16.935 --> 00:00:19.735
+Curtis: So we have a range of different target audience.
 
-00:00:16.845 --> 00:00:19.405
-Agent: Who are your typical clients within the small business sector?
+00:00:19.815 --> 00:00:21.095
+Curtis: Wait. Can I book a meeting?
 
-00:00:23.500 --> 00:00:25.390
-Prospect: Can you book a meeting for me?
+00:00:22.235 --> 00:00:26.075
+Agent: I understand your interest, but I don't have the ability to book meetings right now.
 
-00:00:26.000 --> 00:00:29.430
-Prospect: Sorry to interrupt, we also work with enterprise clients.
+00:00:26.450 --> 00:00:29.330
+Agent: I'm here to chat and gather insights about your business.
 
-00:00:29.440 --> 00:00:33.520
-Agent: No problem at all. It's great to hear you also work with enterprise clients.
+00:00:29.630 --> 00:00:33.050
+Agent: What's your current sales...
+Curtis: So... what can you do? Tell me what you can do.
 
-00:00:33.680 --> 00:00:36.560
-Agent: What is your current sales process for reaching out to these prospects?
+00:00:34.610 --> 00:00:38.370
+Agent: I can help you explore your sales process, understand your target audience,
 
-00:00:47.500 --> 00:00:49.450
-Prospect: So there's no way to book a meeting?
+00:00:38.370 --> 00:00:41.730
+Agent: and discuss any challenges you face in prospecting. What would you like to focus
 
-00:00:49.465 --> 00:00:52.505
-Agent: That's correct. I can't book meetings in this demo environment.
+00:00:41.730 --> 00:00:42.330
+Agent: on?
 
-00:00:53.065 --> 00:00:57.385
-Agent: But I can help you explore your sales process or any challenges you might be facing.
+00:00:42.715 --> 00:00:45.355
+Curtis: Okay. So, um, quick question.
 
-00:00:57.385 --> 00:00:59.385
-Agent: What's your biggest prospecting challenge right now?
+00:00:46.425 --> 00:00:48.425
+Agent: Of course. What's your question?
+
+00:00:48.955 --> 00:00:53.035
+Curtis: Apart from, you know, um, having a conversation with me,
+
+00:00:53.435 --> 00:00:57.515
+Curtis: when the system is fully built out, what can I do with it?
+
+00:00:57.515 --> 00:01:01.570
+Curtis: Can this connect to a CRM? Can this, you know, what's it called,
+
+00:01:01.730 --> 00:01:03.410
+Curtis: qualify candidates?
+
+00:01:03.410 --> 00:01:05.330
+Curtis: Can it do...
+
+00:01:06.130 --> 00:01:08.130
+Curtis: Can you receive inbound calls?
+
+00:01:08.610 --> 00:01:12.210
+Curtis: Can you also do outbound calls? Or... That's not possible.
+
+00:01:13.955 --> 00:01:16.915
+Agent: Great questions. In this demo environment,
+
+00:01:16.915 --> 00:01:20.915
+Agent: I don't have the capability to make or receive calls, connect to CRMs,
+
+00:01:20.915 --> 00:01:22.355
+Agent: or qualify candidates directly.
+
+00:01:23.210 --> 00:01:26.970
+Agent: My focus is on providing insights and information through conversation.
+
+00:01:27.770 --> 00:01:31.210
+Agent: Is there a specific challenge you're facing with your sales process that we can discuss?
+
+00:01:33.630 --> 00:01:35.790
+Curtis: Thank you for your time today. Bye.
+
+00:01:37.295 --> 00:01:40.175
+Agent: You're welcome. If you have more questions in the future,
+
+00:01:40.175 --> 00:01:41.615
+Agent: feel free to reach out. Goodbye.

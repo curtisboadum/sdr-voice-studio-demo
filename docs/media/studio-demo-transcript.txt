@@ -1,32 +1,35 @@
 Phone-agent template — actual browser studio demo
-Prospect: VoiceStudio Champion (local OmniVoice profile 51db45a9).
-Agent: Cartesia. Synthetic prospect; no real caller.
+Prospect: Curtis Boadum (repository owner), speaking into a real microphone.
+Agent: Cartesia Sonic-3. No real customer call is used.
 
-00:02  Agent: Hello.
-00:03  Agent: I'm an AI sales assistant in a demo environment.
-00:07  Agent: What does your business sell?
-00:09  Prospect: Hi, we sell accounting software to small businesses. Most of our leads come from referrals.
-00:15  Agent: That sounds interesting.
-00:16  Agent: Who are your typical clients within the small business sector?
-00:23  Prospect: Can you book a meeting for me?
-00:26  Prospect: Sorry to interrupt, we also work with enterprise clients.
-        (This interrupts the booking turn. The agent does not answer the 00:23 request.)
-00:29  Agent: No problem at all. It's great to hear you also work with enterprise clients.
-00:33  Agent: What is your current sales process for reaching out to these prospects?
-00:47  Prospect: So there's no way to book a meeting?
-00:49  Agent: That's correct. I can't book meetings in this demo environment.
-00:53  Agent: But I can help you explore your sales process or any challenges you might be facing.
-00:57  Agent: What's your biggest prospecting challenge right now?
+00:00  Agent: Hello. I'm your AI sales assistant in this demo. What does your business sell?
+00:05  Curtis: So we sell ebooks.
+00:09  Curtis: Yeah. We sell ebook.
+00:12  Agent: Thanks for confirming. Who do you typically serve with your ebooks?
+00:16  Curtis: So we have a range of different target audience.
+00:19  Curtis: Wait. Can I book a meeting?
+00:22  Agent: I understand your interest, but I don't have the ability to book meetings right now. I'm here to chat and gather insights about your business.
+00:29  Agent: What's your current sales...
+00:29  Curtis: So... what can you do? Tell me what you can do.
+        (Curtis talks over the agent's cut-off question: a real conversational barge-in.)
+00:34  Agent: I can help you explore your sales process, understand your target audience, and discuss any challenges you face in prospecting. What would you like to focus on?
+00:42  Curtis: Okay. So, um, quick question.
+00:46  Agent: Of course. What's your question?
+00:48  Curtis: Apart from, you know, um, having a conversation with me,
+00:53  Curtis: when the system is fully built out, what can I do with it? Can this connect to a CRM? Can this, you know, what's it called, qualify candidates?
+01:03  Curtis: Can it do...
+01:06  Curtis: Can you receive inbound calls?
+01:08  Curtis: Can you also do outbound calls? Or... That's not possible.
+01:13  Agent: Great questions. In this demo environment, I don't have the capability to make or receive calls, connect to CRMs, or qualify candidates directly.
+01:23  Agent: My focus is on providing insights and information through conversation.
+01:27  Agent: Is there a specific challenge you're facing with your sales process that we can discuss?
+01:33  Curtis: Thank you for your time today. Bye.
+01:37  Agent: You're welcome. If you have more questions in the future, feel free to reach out. Goodbye.
 
 Method: screen recording of the Next.js studio at 127.0.0.1:3210 with
-Playwright and Chrome's fake microphone input. The prospect audio was generated
-by the installed VoiceStudio local OmniVoice model using The Champion profile
-(profile id 51db45a9; instruct “male, young adult, high pitch, american
-accent”). The agent audio is the real Cartesia voice played by the browser. Both
-audio tracks were captured separately and mixed with a 1.5 s offset. No customer
-call is used.
-
-The 00:26 prospect line interrupts the booking turn: the 00:23 booking request is
-not answered, and the agent instead responds to the interruption. The boundary is
-re-asked at 00:47 and refused at 00:49. The UI state labels are shown in the video
-but are not frame-accurate to the audio.
+Playwright and Chrome using the machine's real microphone. The prospect is
+Curtis Boadum, the repository owner; the agent audio is the real Cartesia
+Sonic-3 track from the LiveKit room. The two tracks were captured separately,
+balanced and mixed, then loudness-normalised to -16 LUFS (peak -1.5 dBTP).
+The 00:29 line is a conversational barge-in, not a measured latency result.
+No customer call or customer data is used.

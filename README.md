@@ -36,10 +36,12 @@ If you only read one thing, read the token contract and [`SECURITY.md`](SECURITY
 ## Demo
 
 The [live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/)
-includes a 60-second recording of the actual browser studio with a synthetic
-prospect (local VoiceStudio Champion voice). It shows the greeting, a discovery
-turn, the prospect interrupting the booking turn, and the agent refusing to book
-at the end. No real caller is in the recording.
+includes a 102-second recording of the actual browser studio. The prospect is
+the repository owner speaking into a real microphone; the agent is the real
+Cartesia Sonic-3 voice from the LiveKit room. It shows the greeting, discovery,
+the prospect talking over the agent's cut-off question at 0:29, the agent
+refusing to book a meeting, and the agent declining CRM access, inbound and
+outbound calls, and candidate qualification. No customer call is used.
 
 ## Built from this template
 
