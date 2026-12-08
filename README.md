@@ -38,9 +38,9 @@ If you only read one thing, read the token contract and [`SECURITY.md`](SECURITY
 
 The [live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/)
 includes a 60-second recording of the actual browser studio with a synthetic
-prospect. It shows the greeting, a discovery turn, the prospect interrupting the
-booking turn, and the agent refusing to book at the end. No real caller is in the
-recording.
+prospect (local VoiceStudio Champion voice). It shows the greeting, a discovery
+turn, the prospect interrupting the booking turn, and the agent refusing to book
+at the end. No real caller is in the recording.
 
 ## Built from this template
 
