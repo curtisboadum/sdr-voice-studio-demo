@@ -7,6 +7,11 @@ small Python LiveKit worker provide the token boundary, room session, voice
 pipeline and provider wiring. Each deployment adds its own prompt, voice,
 telephony, calendar and CRM integration.
 
+
+[![The browser studio: a conversation starts here, with the agent connected](docs/media/studio-demo-poster.jpg)](https://curtisboadum.github.io/sdr-voice-studio-template/)
+
+*The local studio. Both recordings are on the [evidence page](https://curtisboadum.github.io/sdr-voice-studio-template/).*
+
 ## The 90-second review
 
 | Step | What to run or read | What it proves |
