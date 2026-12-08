@@ -4,7 +4,7 @@ This file records what was actually run. It is updated after CI and Pages deploy
 
 ## Baseline (fresh clone, before changes)
 
-- Repo: `curtisboadum/sdr-voice-studio-demo`
+- Repo: `curtisboadum/sdr-voice-studio-template`
 - Commit: `175fac4e59ef88d927aff30489bb25775991e7b4`
 - Python: 3.9.6 (system); Node: 26.13.1; npm: 11.20.0
 - `python3 -m unittest discover -s tests -p test_config.py -v`: **3/3 pass**
@@ -59,7 +59,7 @@ Run in the hardening worktree on 2026-12-07:
 - Main: `4870bd352f601790b266460ba819cbc844441596`.
 - CI: run `48125938555` — success.
 - Pages: run `48125939505` — success.
-- Live page: <https://curtisboadum.github.io/sdr-voice-studio-demo/> — HTTP 200,
+- Live page: <https://curtisboadum.github.io/sdr-voice-studio-template/> — HTTP 200,
   `text/html`, 14,537 bytes. It carries both demos and the line “These are some
   of the things you can build with this foundation.”
 - Live studio video: HTTP 200, `video/mp4`, 2,917,812 bytes, SHA-256
@@ -73,8 +73,8 @@ Run in the hardening worktree on 2026-12-07:
 - Player (Playwright + Chrome): two videos, durations 102.4 and 209.856,
   readyState 4, 29 and 85 caption cues. Both play; starting one pauses the
   other. No 4xx/5xx responses, and all media requests are same-origin.
-- Releases: <https://github.com/curtisboadum/sdr-voice-studio-demo/releases/tag/real-voice-demo-2026-12-08>
-  and <https://github.com/curtisboadum/sdr-voice-studio-demo/releases/tag/agile-tech-demo-2026-12-08>
+- Releases: <https://github.com/curtisboadum/sdr-voice-studio-template/releases/tag/real-voice-demo-2026-12-08>
+  and <https://github.com/curtisboadum/sdr-voice-studio-template/releases/tag/agile-tech-demo-2026-12-08>
   — video, poster, VTT, transcript and `SHA256SUMS` each; every hash verified by
   downloading the release assets. The old `template-demo-2026-12-08` release and
   tag were deleted.

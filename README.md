@@ -1,6 +1,6 @@
 # The template for building phone agents
 
-[![CI](https://github.com/curtisboadum/sdr-voice-studio-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/curtisboadum/sdr-voice-studio-demo/actions/workflows/ci.yml)
+[![CI](https://github.com/curtisboadum/sdr-voice-studio-template/actions/workflows/ci.yml/badge.svg)](https://github.com/curtisboadum/sdr-voice-studio-template/actions/workflows/ci.yml)
 
 The template behind FlowAudit's phone agents. A Next.js browser studio and a
 small Python LiveKit worker provide the token boundary, room session, voice
@@ -14,7 +14,7 @@ telephony, calendar and CRM integration.
 | 1 | `make verify` | Config tests, TypeScript, production build, self-starting endpoint/token tests, links, file index. |
 | 2 | [`SECURITY.md`](SECURITY.md) | The trust model: who can mint a token, what leaves the machine, and what the loopback checks cover. |
 | 3 | [`contracts/token.md`](contracts/token.md) | Exact token request/response, TTL, room, participants, agent dispatch, failure codes. |
-| 4 | [Live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/) · [docs/index.html](docs/index.html) | The same evidence as a static page, including the architecture and verified commands. |
+| 4 | [Live evidence page](https://curtisboadum.github.io/sdr-voice-studio-template/) · [docs/index.html](docs/index.html) | The same evidence as a static page, including the architecture and verified commands. |
 | 5 | [`VERIFICATION.md`](VERIFICATION.md) | Exact commands, outputs, CI run, Pages headers, and the technical limits behind the evidence. |
 
 If you only read one thing, read the token contract and [`SECURITY.md`](SECURITY.md).
@@ -35,7 +35,7 @@ If you only read one thing, read the token contract and [`SECURITY.md`](SECURITY
 
 ## Demos
 
-The [live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/)
+The [live evidence page](https://curtisboadum.github.io/sdr-voice-studio-template/)
 carries two recordings of the same foundation.
 
 **1. Live voice studio (1:42).** The actual browser studio. The prospect is the
