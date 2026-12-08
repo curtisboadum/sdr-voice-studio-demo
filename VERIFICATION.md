@@ -56,33 +56,39 @@ Run in the hardening worktree on 2026-12-07:
 
 ## Final evidence (2026-12-08)
 
-- Main: `b0d76665773271e89fc9a312e89129603d35e149`.
-- CI: run `48120202751` — success.
-- Pages: run `48120711126` — success.
+- Main: `4870bd352f601790b266460ba819cbc844441596`.
+- CI: run `48125938555` — success.
+- Pages: run `48125939505` — success.
 - Live page: <https://curtisboadum.github.io/sdr-voice-studio-demo/> — HTTP 200,
-  `text/html`.
-- Live video: HTTP 200, `video/mp4`, 2,917,812 bytes, SHA-256
+  `text/html`, 14,537 bytes. It carries both demos and the line “These are some
+  of the things you can build with this foundation.”
+- Live studio video: HTTP 200, `video/mp4`, 2,917,812 bytes, SHA-256
   `44f5968d93f2f891b6069b969cd80ba2450385c4c6c5b2f9a056de79b93cbfd1`.
   Range `0-1023`: HTTP 206, `content-range: bytes 0-1023/2917812`.
-- Live VTT: HTTP 200, 2,576 bytes, 29 cues. Poster: HTTP 200, 52,116 bytes.
-  Transcript: HTTP 200, 2,534 bytes.
-- Player (Playwright + Chrome): duration 102.4, readyState 4, 29 caption cues,
-  play advances, and all media requests are same-origin.
-- Release: <https://github.com/curtisboadum/sdr-voice-studio-demo/releases/tag/real-voice-demo-2026-12-08>
-  — source video, poster, VTT, transcript and `SHA256SUMS`; all four hashes
-  verified by downloading the release assets. The old
-  `template-demo-2026-12-08` release and tag were deleted.
-- The first Pages attempt failed on an artifact-metadata race (`Found 0
-  artifact(s)`); a retry then found two `github-pages` artifacts, so the failed
-  run was deleted and a fresh `workflow_dispatch` run succeeded.
+  VTT: 2,576 bytes, 29 cues. Poster: 52,116 bytes. Transcript: 2,534 bytes.
+- Live Agile Tech video: HTTP 200, `video/mp4`, 12,252,511 bytes, SHA-256
+  `65ffc2ede5c308a4e78ea3e88697efc04a7f81344e85174ce40dd0df36342109`.
+  Range `0-1023`: HTTP 206, `content-range: bytes 0-1023/12252511`.
+  VTT: 5,465 bytes, 85 cues. Poster: 55,600 bytes. Transcript: 3,058 bytes.
+- Player (Playwright + Chrome): two videos, durations 102.4 and 209.856,
+  readyState 4, 29 and 85 caption cues. Both play; starting one pauses the
+  other. No 4xx/5xx responses, and all media requests are same-origin.
+- Releases: <https://github.com/curtisboadum/sdr-voice-studio-demo/releases/tag/real-voice-demo-2026-12-08>
+  and <https://github.com/curtisboadum/sdr-voice-studio-demo/releases/tag/agile-tech-demo-2026-12-08>
+  — video, poster, VTT, transcript and `SHA256SUMS` each; every hash verified by
+  downloading the release assets. The old `template-demo-2026-12-08` release and
+  tag were deleted.
+- During the first demo deploy, Pages failed on an artifact-metadata race
+  (`Found 0 artifact(s)`); a retry then found two `github-pages` artifacts, so
+  the failed run was deleted and a fresh `workflow_dispatch` run succeeded.
 - Pages publishes `docs/` only. Repository-root files such as `LICENSE` and
   `SECURITY.md` are linked to GitHub from the page.
 - The current tree positions the repository as the template behind FlowAudit's
   phone agents. Client deployment names were removed from the current README,
   PROVENANCE, NOTICE, CONTEXT and evidence page. Older commits retain earlier
   wording; no history was rewritten.
-- This VERIFICATION edit is a docs-only child of `b0d7666`; the code/media tree
-  covered by the evidence is `b0d7666`. The new media replaced the synthetic
+- This VERIFICATION edit is a docs-only child of `4870bd3`; the code/media tree
+  covered by the evidence is `4870bd3`. The two new demos replaced the synthetic
   Champion-voice take in `docs/media/`; no history was rewritten.
 
 ## Studio demo capture (2026-12-08)
