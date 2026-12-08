@@ -54,25 +54,26 @@ Run in the hardening worktree on 2026-12-07:
 - Audit log: `evidence/phase1/sdr/post-change-audit.log`, SHA-256
   `e1f1eef8b42074f17e9bd154103228d5e470a4665ef1ff1e4c65f017f936f168`.
 
-## CI and Pages (verified)
+## Final evidence (2026-12-08)
 
-- PR CI on `c85dc47`: run `47917270365` — `verify` and `security` both passed.
-- Main CI on `ae1ad468`: run `47918302225` — passed.
-- Pages run `47918302277` on `ae1ad468`: passed after the Pages site was
-  enabled with `build_type=workflow`. The first attempt failed because the
-  workflow `GITHUB_TOKEN` cannot create a Pages site (`Resource not accessible by
-  integration`); the site was created with the repository admin token and the
-  workflow was re-run.
+- Main: `f1edccf811bac5727681a30b1569aab1780fb0cb`.
+- CI: run `48051796166` — success.
+- Pages: run `48051796286` — success.
 - Live page: <https://curtisboadum.github.io/sdr-voice-studio-demo/> — HTTP 200,
-  `content-type: text/html; charset=utf-8`, 8,374 bytes, title
-  “SDR Voice Studio — evidence”.
+  `text/html`, title “The template for building phone agents — evidence”.
+- Live video: HTTP 200, `video/mp4`, 1,537,959 bytes, SHA-256
+  `540237fa47b58b852c873c8ebedda45dbc2a5ea6c094ac985fa23e0036ff8ca6`.
+  Range `0-1023`: HTTP 206, `content-range: bytes 0-1023/1537959`.
+- Live VTT: HTTP 200, 1,294 bytes, 14 cues. Poster: HTTP 200, 52,381 bytes.
+- Player (Playwright + Chrome): duration 60.5, readyState 4, 14 caption cues,
+  play/pause works, and the only media requests are same-origin.
+- Release: <https://github.com/curtisboadum/sdr-voice-studio-demo/releases/tag/template-demo-2026-12-08>
+  — source video, poster, VTT, transcript and `SHA256SUMS`; all hashes verified
+  by downloading the release assets.
 - Pages publishes `docs/` only. Repository-root files such as `LICENSE` and
-  `SECURITY.md` are linked to GitHub from the page; they are not served at the
-  Pages root.
-- The new demo is in `docs/media`; video content-type, range, captions and player
-  checks are verified after the new commit deploys. The previous CI/Pages evidence
-  above is for `ae1ad468`; the template/demo commit has its own run.
-
+  `SECURITY.md` are linked to GitHub from the page.
+- This VERIFICATION edit is a docs-only child of `f1edccf`; the code/media tree
+  covered by the evidence is `f1edccf`.
 
 ## Demo capture (2026-12-08)
 
