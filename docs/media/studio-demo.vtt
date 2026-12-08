@@ -1,40 +1,43 @@
 WEBVTT
 
-00:00:02.220 --> 00:00:05.260
-Agent: Hello. I'm an AI sales assistant in a demo.
+00:00:02.780 --> 00:00:03.500
+Agent: Hello.
 
-00:00:05.500 --> 00:00:06.780
+00:00:03.740 --> 00:00:06.700
+Agent: I'm an AI sales assistant in a demo environment.
+
+00:00:07.180 --> 00:00:08.460
 Agent: What does your business sell?
 
-00:00:09.500 --> 00:00:15.350
+00:00:09.520 --> 00:00:15.000
 Prospect: Hi, we sell accounting software to small businesses. Most of our leads come from referrals.
 
-00:00:15.405 --> 00:00:16.725
+00:00:15.005 --> 00:00:16.365
 Agent: That sounds interesting.
 
-00:00:17.205 --> 00:00:20.565
-Agent: Who are your typical clients, and what types of small businesses do you serve?
+00:00:16.845 --> 00:00:19.405
+Agent: Who are your typical clients within the small business sector?
 
-00:00:23.405 --> 00:00:25.000
+00:00:23.500 --> 00:00:25.390
 Prospect: Can you book a meeting for me?
 
-00:00:25.960 --> 00:00:27.350
+00:00:26.000 --> 00:00:29.430
 Prospect: Sorry to interrupt, we also work with enterprise clients.
 
-00:00:29.720 --> 00:00:33.240
-Agent: No problem at all. It sounds like you have a diverse client base.
+00:00:29.440 --> 00:00:33.520
+Agent: No problem at all. It's great to hear you also work with enterprise clients.
 
-00:00:33.240 --> 00:00:37.320
-Agent: How do you typically engage with leads from referrals compared to reaching out to enterprise clients?
+00:00:33.680 --> 00:00:36.560
+Agent: What is your current sales process for reaching out to these prospects?
 
-00:00:47.500 --> 00:00:49.000
+00:00:47.500 --> 00:00:49.450
 Prospect: So there's no way to book a meeting?
 
-00:00:49.035 --> 00:00:52.075
-Agent: That's correct. I can't book meetings at this time.
+00:00:49.465 --> 00:00:52.505
+Agent: That's correct. I can't book meetings in this demo environment.
 
-00:00:52.075 --> 00:00:55.355
-Agent: However, I can help you explore your sales process and challenges.
+00:00:53.065 --> 00:00:57.385
+Agent: But I can help you explore your sales process or any challenges you might be facing.
 
-00:00:55.675 --> 00:00:58.155
-Agent: What is your biggest challenge with prospecting for new leads?
+00:00:57.385 --> 00:00:59.385
+Agent: What's your biggest prospecting challenge right now?
