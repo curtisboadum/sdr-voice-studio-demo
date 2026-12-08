@@ -1,39 +1,53 @@
-# SDR Voice Studio
+# The template for building phone agents
 
 [![CI](https://github.com/curtisboadum/sdr-voice-studio-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/curtisboadum/sdr-voice-studio-demo/actions/workflows/ci.yml)
 
-A local browser test bench for a LiveKit sales-discovery agent. A Next.js studio
-and a small Python worker let you hear how the agent listens, thinks, speaks,
-handles an interruption, and refuses to invent a booking.
-
-**It is not a phone line, calendar, CRM, or booking product.** There is no
-dialing, persistence, calendar, or CRM write. The prompt says so; the code says so.
+The template behind the Agile Tech Solutions and Street Smart Home Services
+phone-agent demos. A Next.js browser studio and a small Python LiveKit worker
+provide the token boundary, room session, voice pipeline and provider wiring.
+Each deployment adds its own prompt, voice, telephony, calendar and CRM
+integration.
 
 ## The 90-second review
 
 | Step | What to run or read | What it proves |
 | --- | --- | --- |
 | 1 | `make verify` | Config tests, TypeScript, production build, self-starting endpoint/token tests, links, file index. |
-| 2 | [`SECURITY.md`](SECURITY.md) | The real trust model: loopback checks are not authentication; provider retention is unknown. |
+| 2 | [`SECURITY.md`](SECURITY.md) | The trust model: who can mint a token, what leaves the machine, and what the loopback checks cover. |
 | 3 | [`contracts/token.md`](contracts/token.md) | Exact token request/response, TTL, room, participants, agent dispatch, failure codes. |
-| 4 | [Live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/) · [docs/index.html](docs/index.html) | The same evidence as a static page; the demo section is explicit about what is not included. |
-| 5 | [`VERIFICATION.md`](VERIFICATION.md) | Exact commands, outputs, CI run, Pages headers, known limits. |
+| 4 | [Live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/) · [docs/index.html](docs/index.html) | The same evidence as a static page, including the architecture and verified commands. |
+| 5 | [`VERIFICATION.md`](VERIFICATION.md) | Exact commands, outputs, CI run, Pages headers, and the technical limits behind the evidence. |
 
-If you only read one thing, read the “What this does not prove” section below.
+If you only read one thing, read the token contract and [`SECURITY.md`](SECURITY.md).
 
-## What it does
+## What it provides
 
-- Mints a 10-minute LiveKit token for one randomly named, two-participant room
-  and dispatches the configured agent name.
-- Rejects production mode, non-loopback `Host`, and a present mismatched
+- A 10-minute LiveKit token for one randomly named, two-participant room, with
+  dispatch for the configured agent name.
+- Rejection of production mode, non-loopback `Host`, and a present mismatched
   `Origin` (`web/app/api/connect/route.ts`).
-- Connects Deepgram Nova-3 speech-to-text, LiveKit Inference `gpt-4o-mini`, and
-  Cartesia Sonic-3 speech synthesis, with Silero VAD and interruption handling
+- Deepgram Nova-3 speech-to-text, LiveKit Inference `gpt-4o-mini`, and Cartesia
+  Sonic-3 speech synthesis, with Silero VAD and interruption handling
   (`agent.py`).
-- Renders connecting, listening, thinking, speaking, and disconnected states in
-  the browser (`web/app/page.tsx`).
-- Keeps the prompt honest: no calendar or CRM tools, never claim a booking, do
-  not ask for payment or sensitive data (`prompt.md`).
+- Connecting, listening, thinking, speaking, and disconnected states in the
+  browser (`web/app/page.tsx`).
+- A prompt boundary that never claims a booking, a record update, or a send when
+  no calendar or CRM tool is connected (`prompt.md`).
+
+## Demo
+
+The [live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/)
+includes a 60-second recording of the actual browser studio with a synthetic
+prospect. It shows the greeting, a discovery turn, a real interruption, and the
+agent refusing to book. No real caller is in the recording.
+
+## Built from this template
+
+This is the foundation used to build the **Agile Tech Solutions** and **Street
+Smart Home Services** phone-agent demos. Each deployment supplies its own prompt,
+voice, telephony, calendar and CRM integration; the token boundary and voice
+pipeline are the common starting point. See [`PROVENANCE.md`](PROVENANCE.md) for
+the owner's dated statement.
 
 ## Architecture
 
@@ -106,7 +120,7 @@ the token claims, the loopback boundary, production rejection, missing-secret
 `next@^16.5.1`; the earlier `16.4.2` pin was in the affected range
 `16.0.0 - 16.4.4` and has been upgraded.
 
-## What is actually verified
+## What is verified
 
 - The settings parser fails closed on missing or malformed values.
 - The token has a 10-minute TTL, one random `sdr-test-` room, two participants,
@@ -117,30 +131,6 @@ the token claims, the loopback boundary, production rejection, missing-secret
 - Missing LiveKit secrets return 503.
 - The production build and TypeScript check pass.
 - Local links and the file index are consistent.
-
-## What this does not prove
-
-- That the agent will behave consistently. The prompt guides the model; it does
-  not guarantee wording, latency, or interruption behaviour.
-- That a booking can be made. There is no calendar or CRM, and the prompt forbids
-  claiming one.
-- That provider retention is safe. `record=False` tells LiveKit not to record the
-  room; it says nothing about Deepgram, LiveKit Inference, or Cartesia retention.
-- That the endpoint is secure on a public host. The loopback checks are
-  development safeguards. A local process can forge `Host` and omit `Origin`.
-- That a real customer call was recorded. This repository contains no real-call
-  media.
-
-## Demo
-
-No screen recording is included yet. The browser studio is a local, credential-
-dependent app; a recording will be added only if it shows the actual UI and the
-actual agent, with a synthetic prospect and a clear label. A UI animation would
-not be a demo.
-
-The separate [`video-to-agent-engine`](https://github.com/curtisboadum/video-to-agent-engine)
-case study, when published, uses a synthetic-prospect recording of this studio.
-It is not a customer call and it is not a FlowAudit phone-agent recording.
 
 ## License
 
