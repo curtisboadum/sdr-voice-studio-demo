@@ -54,11 +54,24 @@ Run in the hardening worktree on 2026-12-07:
 - Audit log: `evidence/phase1/sdr/post-change-audit.log`, SHA-256
   `e1f1eef8b42074f17e9bd154103228d5e470a4665ef1ff1e4c65f017f936f168`.
 
-## CI and Pages
+## CI and Pages (verified)
 
-- CI run URL: **pending** (the workflow is `.github/workflows/ci.yml`).
-- Pages URL: **pending** (the workflow is `.github/workflows/pages.yml`).
-- Do not mark these PASS until the exact SHA is green and the headers are fetched.
+- PR CI on `c85dc47`: run `47917270365` — `verify` and `security` both passed.
+- Main CI on `ae1ad468`: run `47918302225` — passed.
+- Pages run `47918302277` on `ae1ad468`: passed after the Pages site was
+  enabled with `build_type=workflow`. The first attempt failed because the
+  workflow `GITHUB_TOKEN` cannot create a Pages site (`Resource not accessible by
+  integration`); the site was created with the repository admin token and the
+  workflow was re-run.
+- Live page: <https://curtisboadum.github.io/sdr-voice-studio-demo/> — HTTP 200,
+  `content-type: text/html; charset=utf-8`, 8,374 bytes, title
+  “SDR Voice Studio — evidence”.
+- Pages publishes `docs/` only. Repository-root files such as `LICENSE` and
+  `SECURITY.md` are linked to GitHub from the page; they are not served at the
+  Pages root.
+- No video asset is published yet, so video content-type, range, captions and
+  player checks do not apply until a capture is added.
+
 
 ## Known limits
 

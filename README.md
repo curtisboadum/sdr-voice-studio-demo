@@ -16,7 +16,7 @@ dialing, persistence, calendar, or CRM write. The prompt says so; the code says 
 | 1 | `make verify` | Config tests, TypeScript, production build, self-starting endpoint/token tests, links, file index. |
 | 2 | [`SECURITY.md`](SECURITY.md) | The real trust model: loopback checks are not authentication; provider retention is unknown. |
 | 3 | [`contracts/token.md`](contracts/token.md) | Exact token request/response, TTL, room, participants, agent dispatch, failure codes. |
-| 4 | [`docs/index.html`](docs/index.html) | The same evidence as a static page; the demo section is explicit about what is not included. |
+| 4 | [Live evidence page](https://curtisboadum.github.io/sdr-voice-studio-demo/) · [docs/index.html](docs/index.html) | The same evidence as a static page; the demo section is explicit about what is not included. |
 | 5 | [`VERIFICATION.md`](VERIFICATION.md) | Exact commands, outputs, CI run, Pages headers, known limits. |
 
 If you only read one thing, read the “What this does not prove” section below.
