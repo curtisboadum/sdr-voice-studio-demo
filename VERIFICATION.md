@@ -56,9 +56,9 @@ Run in the hardening worktree on 2026-12-07:
 
 ## Final evidence (2026-12-08)
 
-- Main: `f1edccf811bac5727681a30b1569aab1780fb0cb`.
-- CI: run `48051796166` — success.
-- Pages: run `48051796286` — success.
+- Main: `b0d76b0ab5b17e9c96cb92358c275281c4c98641`.
+- CI: run `48055487640` — success.
+- Pages: run `48055487546` — success.
 - Live page: <https://curtisboadum.github.io/sdr-voice-studio-demo/> — HTTP 200,
   `text/html`, title “The template for building phone agents — evidence”.
 - Live video: HTTP 200, `video/mp4`, 1,537,959 bytes, SHA-256
@@ -72,8 +72,12 @@ Run in the hardening worktree on 2026-12-07:
   by downloading the release assets.
 - Pages publishes `docs/` only. Repository-root files such as `LICENSE` and
   `SECURITY.md` are linked to GitHub from the page.
-- This VERIFICATION edit is a docs-only child of `f1edccf`; the code/media tree
-  covered by the evidence is `f1edccf`.
+- The current tree positions the repository as the template behind FlowAudit's
+  phone agents. Client deployment names were removed from the current README,
+  PROVENANCE, NOTICE, CONTEXT and evidence page. Older commits retain earlier
+  wording; no history was rewritten.
+- This VERIFICATION edit is a docs-only child of `b0d76b0`; the code/media tree
+  covered by the evidence is `b0d76b0`.
 
 ## Demo capture (2026-12-08)
 
