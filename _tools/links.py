@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check local links in Markdown and docs HTML.
+"""Check local links in every Markdown file and the docs HTML.
 
 External URLs, anchors, mail links and data URIs are skipped. A leading "/" in
 docs HTML is resolved against docs/ (the GitHub Pages root). Run from anywhere.
@@ -9,18 +9,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKDOWN = [
-    ROOT / "README.md",
-    ROOT / "AGENTS.md",
-    ROOT / "CONTEXT.md",
-    ROOT / "SECURITY.md",
-    ROOT / "NOTICE",
-    ROOT / "PROVENANCE.md",
-    ROOT / "VERIFICATION.md",
-    ROOT / "contracts" / "token.md",
-    ROOT / "contracts" / "session.md",
-    ROOT / "map" / "SYSTEM.md",
-]
+SKIP_DIRS = {".git", ".venv", "node_modules", ".next", "__pycache__"}
+MARKDOWN = sorted(
+    path
+    for path in ROOT.rglob("*.md")
+    if not SKIP_DIRS.intersection(path.relative_to(ROOT).parts)
+)
+if (ROOT / "NOTICE").exists():
+    MARKDOWN.append(ROOT / "NOTICE")
 HTML = [ROOT / "docs" / "index.html"]
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)")
 HTML_LINK = re.compile(r'(?:href|src)="([^"]+)"')

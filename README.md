@@ -19,6 +19,13 @@ telephony, calendar and CRM integration.
 
 If you only read one thing, read the token contract and [`SECURITY.md`](SECURITY.md).
 
+## Repository map
+
+This is an ICM workspace: [`AGENTS.md`](AGENTS.md) routes by task, each working
+folder's `CONTEXT.md` is its contract, and [`map/AGENTS.md`](map/AGENTS.md)
+walks the system. There are no numbered stages because this is a system map,
+not a pipeline; see [`CONTEXT.md`](CONTEXT.md) for the reason and the file index.
+
 ## What it provides
 
 - A 10-minute LiveKit token for one randomly named, two-participant room, with

@@ -1,21 +1,32 @@
-# Phone agent template — agent context
+# Phone agent template — agent entry
 
-The template for building phone agents. The local studio pairs a Next.js browser
-UI with a Python LiveKit worker. Two processes:
+The template behind FlowAudit's phone agents: a Next.js studio in `web/` and a
+Python LiveKit worker in `agent.py`. This is an ICM system map, not a numbered
+pipeline: each folder does one job, and its `CONTEXT.md` is the contract.
 
-- **Studio:** Next.js in `web/` — page, token endpoint, LiveKit room.
-- **Worker:** `agent.py` — Deepgram Nova-3 → LiveKit Inference GPT-4o-mini → Cartesia Sonic-3.
+## Where things live
 
-The template supplies the token boundary, voice pipeline and provider wiring.
-Deployments add telephony, calendar and CRM integration.
+| Folder | What it holds |
+| --- | --- |
+| [`contracts/`](contracts/CONTEXT.md) | token and session invariants, with their checks |
+| [`map/`](map/AGENTS.md) | objects, process and effects; start at the map entry |
+| [`web/`](web/CONTEXT.md) | browser studio and token route |
+| [`tests/`](tests/CONTEXT.md) | offline config and boundary tests |
+| [`docs/`](docs/CONTEXT.md) | static evidence page and media |
+| [`_tools/`](_tools/CONTEXT.md) | link and file-index checks |
+| [`_templates/`](_templates/CONTEXT.md) | blank folder contract; new folders are copies |
 
-## Start here
+## Route by task
 
-- `CONTEXT.md` — system map, trust boundaries, file index.
-- `contracts/token.md` — request/response, token invariants, check.
-- `contracts/session.md` — worker/session invariants, check.
-- `map/SYSTEM.md` — objects, process, effects.
-- `SECURITY.md` — threat model and residual risks.
+| If | Read | Then stop at |
+| --- | --- | --- |
+| understand what runs | [`CONTEXT.md`](CONTEXT.md), then [`map/AGENTS.md`](map/AGENTS.md) | one map row, not the tree |
+| change the token boundary | [`contracts/token.md`](contracts/token.md) | `make verify` |
+| change the voice session | [`contracts/session.md`](contracts/session.md) | `make verify` |
+| change the evidence page | [`docs/CONTEXT.md`](docs/CONTEXT.md) | `make verify`, then the live check |
+| add or change a check | [`_tools/CONTEXT.md`](_tools/CONTEXT.md), `Makefile` | `make verify` |
+| add a folder | [`_templates/folder-CONTEXT.md`](_templates/folder-CONTEXT.md) | `make verify` |
+| security or claims | [`SECURITY.md`](SECURITY.md), [`VERIFICATION.md`](VERIFICATION.md) | the stated limits |
 
 ## Verify
 
@@ -27,25 +38,13 @@ make audit           # npm audit for the web app
 A fresh clone needs Node 20.9+ and Python 3.9+ for the config tests. `make verify`
 installs web dependencies with `npm ci` when needed.
 
-## Run
-
-Copy `.env.example` to `.env` and `web/.env.example` to `web/.env.local`, set the
-LiveKit/Deepgram/Cartesia values, then run the worker and `cd web && npm run dev`.
-Use fictional inputs. A real session sends audio through the configured providers
-and can incur charges.
-
 ## Boundaries
 
-- Local development only. The route rejects production mode and non-loopback hosts.
-- The loopback checks are development safeguards, not authentication.
-- `record=False` means LiveKit should not record the room. It does not describe
-  provider retention.
-- No phone dialing, calendar, CRM, booking, or persistence.
-- The prompt forbids claiming a booking or a record update. The model can still be
-  wrong; test the behaviour instead of trusting the prompt.
+Local development only. The loopback checks are development safeguards, not
+authentication. `record=False` is not a provider-retention statement. No phone
+dialing, calendar, CRM, booking, or persistence. The prompt forbids claiming a
+booking or record update; the model can still be wrong, so test the behaviour.
 
-## Claims
-
-Make only the claims traced in `README.md`, `VERIFICATION.md`, and the contracts.
-Do not claim production readiness, provider retention, authentication, or a
-completed booking.
+Make only the claims traced in `README.md`, `VERIFICATION.md` and the
+contracts. Do not claim production readiness, provider retention,
+authentication, or a completed booking.
