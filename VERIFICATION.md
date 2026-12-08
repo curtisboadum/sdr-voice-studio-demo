@@ -78,18 +78,23 @@ Run in the hardening worktree on 2026-12-07:
 
 - Actual browser studio at `127.0.0.1:3210`; worker `agent.py dev` from the
   `~/ai-sdr/.venv` Python 3.13 environment; Next.js 16.5.1.
-- Playwright 1.65.2 + Chrome; fake microphone from `/tmp/prospect-final.wav`
+- Playwright 1.65.2 + Chrome; fake microphone from `/tmp/prospect-final2.wav`
   (local macOS `say` voice, Daniel). The agent audio is the browser's real
   Cartesia track captured with `MediaRecorder`; both tracks were mixed with a
   1.5 s offset.
-- Output: 60.5 s, 1280×900, H.264/AAC 48 kHz, 1,573,336 bytes.
-  SHA-256 `7ca88466eff9a1838084649a2435cc74fee913d3601e04e51d530f87db5eeceb`.
-- Transcript (Deepgram Nova-3 on the mixed audio) confirms the boundary:
-  “I don't have the ability to book meetings right now” at 25.18 s and
-  “That's correct. I can't book meetings at this time” at 49.19 s.
-- The interruption is real: the prospect speaks at 28.0 s while the UI is in
-  “speaking”; the state changes to “listening” at 28–30 s, then the agent answers
-  at 31.68 s.
+- Output: 60.5 s, 1280×900, H.264/AAC 48 kHz, 1,580,277 bytes.
+  SHA-256 `adc2ecb74fb5eecc0091f6af6836f1828756996979d136e7e2f96fca53e5fe5b`.
+- Transcript (Deepgram Nova-3 on the mixed audio):
+  - 23.4 s: prospect asks “Can you book a meeting for me?”
+  - 26.0 s: prospect interrupts the booking turn (“Sorry to interrupt, we also
+    work with enterprise clients”). The agent never completes an answer to the
+    23.4 s booking request.
+  - 29.7 s: agent responds to the interruption.
+  - 47.5 s: prospect re-asks the boundary; 49.0 s: “That's correct. I can't book
+    meetings at this time.”
+- This is a conversational turn interruption, not a measured barge-in over
+  audible speech. The UI state labels lag the audio; the transcript and audio
+  are the evidence.
 - Captions: 13 cues, positive durations, zero overlaps. Poster, transcript and
   `SHA256SUMS` are in `docs/media/`.
 - No real caller is in the recording. The agent's words are its own.
@@ -102,8 +107,9 @@ Run in the hardening worktree on 2026-12-07:
 - The loopback `Host`/`Origin` checks are development safeguards. A local process
   can forge `Host` and omit `Origin`; the endpoint is not safe on a public host.
 - The demo is a synthetic-prospect screen recording, not a customer call. The
-  prospect voice is macOS `say`; the agent voice is Cartesia. It does not prove
-  how a real customer would behave or how a provider would retain audio.
+  prospect voice is macOS `say`; the agent voice is Cartesia. The interruption is
+  a conversational turn interruption, not a measured barge-in over audible speech.
+  The UI state labels lag the audio; the demo is not a latency benchmark.
 - The original endpoint test hardcoded port 3000; the new test starts its own
   servers on free ports. This was verified because port 3000 was already occupied
   by an unrelated app during the baseline.
