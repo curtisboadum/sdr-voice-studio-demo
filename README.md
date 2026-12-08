@@ -2,11 +2,10 @@
 
 [![CI](https://github.com/curtisboadum/sdr-voice-studio-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/curtisboadum/sdr-voice-studio-demo/actions/workflows/ci.yml)
 
-The template behind the Agile Tech Solutions and Street Smart Home Services
-phone-agent demos. A Next.js browser studio and a small Python LiveKit worker
-provide the token boundary, room session, voice pipeline and provider wiring.
-Each deployment adds its own prompt, voice, telephony, calendar and CRM
-integration.
+The template behind FlowAudit's phone agents. A Next.js browser studio and a
+small Python LiveKit worker provide the token boundary, room session, voice
+pipeline and provider wiring. Each deployment adds its own prompt, voice,
+telephony, calendar and CRM integration.
 
 ## The 90-second review
 
@@ -44,11 +43,10 @@ at the end. No real caller is in the recording.
 
 ## Built from this template
 
-This is the foundation used to build the **Agile Tech Solutions** and **Street
-Smart Home Services** phone-agent demos. Each deployment supplies its own prompt,
-voice, telephony, calendar and CRM integration; the token boundary and voice
-pipeline are the common starting point. See [`PROVENANCE.md`](PROVENANCE.md) for
-the owner's dated statement.
+This is the foundation behind FlowAudit's phone agents. Each deployment supplies
+its own prompt, voice, telephony, calendar and CRM integration; the token
+boundary and voice pipeline are the common starting point. See
+[`PROVENANCE.md`](PROVENANCE.md) for the owner's dated statement.
 
 ## Architecture
 
